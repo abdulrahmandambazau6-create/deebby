@@ -1,0 +1,1650 @@
+
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+   <meta charset="UTF-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+   <meta name="description" content="Deebby Empire - Premium streetwear inspired by futuristic aesthetics. Discover limited edition collections with futuristic designs and premium fabrics." />
+   <meta name="keywords" content="streetwear, futuristic fashion, premium apparel, futuristic clothing, Deebby Empire, Abdulrahman Bello Dambazau" />
+   <meta name="author" content="Abdulrahman Bello Dambazau" />
+   <meta name="robots" content="index, follow" />
+   <title>Deebby Empire App - Future Fashion, Clean Design</title>
+   <style>
+     :root {
+       --bg: #07070d;
+       --surface: rgba(18, 18, 30, 0.92);
+       --accent: #7b5cff;
+       --accent-soft: #4f3dff;
+       --text: #ffffff;
+       --muted: #b8b8d4;
+     }
+ 
+     * {
+       box-sizing: border-box;
+     }
+ 
+     body {
+       margin: 0;
+       font-family: Inter, system-ui, sans-serif;
+       color: var(--text);
+       background: radial-gradient(circle at top, rgba(123, 92, 255, 0.2), transparent 30%),
+                   radial-gradient(circle at 20% 20%, rgba(80, 220, 255, 0.12), transparent 20%),
+                   linear-gradient(180deg, #09090f 0%, #0d0d18 52%, #07070d 100%);
+       min-height: 100vh;
+       overflow-x: hidden;
+     }
+ 
+     .header {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       padding: 20px 24px;
+       background: rgba(18, 18, 30, 0.95);
+       border-bottom: 1px solid rgba(255,255,255,0.08);
+       position: fixed;
+       top: 0;
+       left: 0;
+       right: 0;
+       z-index: 10;
+     }
+
+     .logo-container {
+       display: flex;
+       align-items: center;
+       gap: 12px;
+     }
+
+     .logo-icon {
+       width: 42px;
+       height: 42px;
+       display: grid;
+       place-items: center;
+       border-radius: 14px;
+       background: linear-gradient(135deg, rgba(123,92,255,0.95), rgba(79,61,255,0.85));
+       box-shadow: 0 16px 30px rgba(123,92,255,0.2);
+       color: #fff;
+       font-weight: 800;
+       font-size: 1.1rem;
+       text-transform: uppercase;
+       letter-spacing: 0.09em;
+     }
+
+     .logo-text {
+       display: flex;
+       flex-direction: column;
+       line-height: 1.1;
+     }
+
+     .logo-title {
+       font-size: 1.35rem;
+       font-weight: 800;
+       color: var(--accent);
+     }
+
+     .app-badge {
+       background: rgba(255,255,255,0.08);
+       border: 1px solid rgba(255,255,255,0.15);
+       border-radius: 999px;
+       color: #d4d4ff;
+       font-size: 0.8rem;
+       padding: 6px 12px;
+       font-weight: 600;
+       white-space: nowrap;
+     }
+
+     .auth-buttons {
+       display: flex;
+       gap: 12px;
+       align-items: center;
+     }
+
+     .modal {
+       display: none;
+       position: fixed;
+       top: 0;
+       left: 0;
+       width: 100%;
+       height: 100%;
+       background: rgba(0,0,0,0.8);
+       z-index: 100;
+       align-items: center;
+       justify-content: center;
+     }
+
+     .modal.show {
+       display: flex;
+     }
+
+     .modal-content {
+       background: var(--surface);
+       border: 1px solid rgba(255,255,255,0.08);
+       border-radius: 24px;
+       padding: 32px;
+       max-width: 400px;
+       width: 90%;
+       max-height: 80vh;
+       overflow-y: auto;
+     }
+
+     .modal-header {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       margin-bottom: 24px;
+     }
+
+     .modal-title {
+       margin: 0;
+       font-size: 1.4rem;
+     }
+
+     .close-button {
+       background: none;
+       border: none;
+       color: var(--muted);
+       font-size: 1.5rem;
+       cursor: pointer;
+     }
+
+     .form-group {
+       margin-bottom: 20px;
+     }
+
+     .form-label {
+       display: block;
+       margin-bottom: 8px;
+       color: var(--text);
+       font-weight: 600;
+     }
+
+     .form-input {
+       width: 100%;
+       padding: 12px 16px;
+       background: rgba(255,255,255,0.05);
+       border: 1px solid rgba(255,255,255,0.12);
+       border-radius: 12px;
+       color: var(--text);
+       font-size: 1rem;
+     }
+
+     .form-input:focus {
+       outline: none;
+       border-color: var(--accent);
+     }
+
+     .status-text {
+       margin: 8px 0 18px;
+       font-size: 0.95rem;
+       color: #b8b8d4;
+     }
+
+     .status-text.valid {
+       color: #7ef6a1;
+     }
+
+     .status-text.invalid {
+       color: #ff7b7b;
+     }
+
+     .processing-text {
+       margin: 8px 0 18px;
+       font-size: 0.95rem;
+       color: #c9c7ff;
+       font-weight: 600;
+     }
+
+     .payment-status {
+       background: rgba(123, 92, 255, 0.12);
+       border: 1px solid rgba(123, 92, 255, 0.22);
+       border-radius: 16px;
+       padding: 16px;
+       margin: 18px 0;
+       color: #e2e0ff;
+       font-size: 0.95rem;
+       line-height: 1.6;
+     }
+
+     .confirm-button {
+       display: inline-flex;
+       align-items: center;
+       justify-content: center;
+       padding: 12px 22px;
+       border-radius: 999px;
+       border: 1px solid rgba(255,255,255,0.16);
+       background: rgba(255,255,255,0.08);
+       color: #fff;
+       cursor: pointer;
+       transition: background 0.2s, transform 0.2s;
+       margin-top: 12px;
+     }
+
+     .confirm-button:hover {
+       background: rgba(123, 92, 255, 0.9);
+     }
+
+     .congrats-message {
+       margin: 18px 0;
+       padding: 18px;
+       background: rgba(126, 246, 161, 0.12);
+       border: 1px solid rgba(126, 246, 161, 0.25);
+       border-radius: 16px;
+       color: #d7ffd4;
+       font-weight: 700;
+     }
+
+     .form-input.valid {
+       border-color: #7ef6a1;
+     }
+
+     .form-input.invalid {
+       border-color: #ff7b7b;
+     }
+
+     .checkout-details {
+       background: rgba(255,255,255,0.03);
+       border: 1px solid rgba(255,255,255,0.08);
+       border-radius: 16px;
+       padding: 20px;
+       margin-bottom: 20px;
+     }
+
+     .pickup-note {
+       background: rgba(123, 92, 255, 0.08);
+       border: 1px solid rgba(123, 92, 255, 0.18);
+       border-radius: 16px;
+       padding: 18px;
+       margin-bottom: 20px;
+       color: #e5e0ff;
+       font-weight: 600;
+       line-height: 1.6;
+     }
+
+     .payment-methods {
+       display: flex;
+       gap: 10px;
+       margin-bottom: 20px;
+     }
+
+     .payment-method {
+       flex: 1;
+       padding: 12px;
+       background: rgba(255,255,255,0.05);
+       border: 1px solid rgba(255,255,255,0.12);
+       border-radius: 12px;
+       cursor: pointer;
+       text-align: center;
+       transition: background 0.2s;
+     }
+
+     .payment-method.active {
+       background: var(--accent);
+       color: #fff;
+     }
+
+     .payment-content {
+       display: none;
+     }
+
+     .payment-content.active {
+       display: block;
+     }
+
+     .checkout-details h3 {
+       margin: 0 0 16px;
+       color: var(--accent);
+     }
+
+     .checkout-details p {
+       margin: 8px 0;
+       color: var(--muted);
+     }
+
+     .checkout-details strong {
+       color: var(--text);
+     }
+
+     .page-wrap {
+       position: relative;
+       z-index: 1;
+       max-width: 1200px;
+       margin: 0 auto;
+       padding: 100px 24px 80px;
+     }
+ 
+     .hero {
+       display: grid;
+       gap: 32px;
+       align-items: center;
+       padding: 20px 0 50px;
+     }
+ 
+     .hero-left {
+       max-width: 620px;
+     }
+ 
+     .eyebrow {
+       display: inline-flex;
+       align-items: center;
+       gap: 10px;
+       margin-bottom: 16px;
+       color: #8c86ff;
+       font-weight: 600;
+       letter-spacing: 0.12em;
+       text-transform: uppercase;
+       font-size: 0.82rem;
+     }
+ 
+     .eyebrow::before {
+       content: "";
+       width: 30px;
+       height: 1px;
+       background: linear-gradient(90deg, rgba(123,92,255,0.8), transparent);
+     }
+ 
+     .hero-title {
+       margin: 0;
+       font-size: clamp(2.8rem, 5vw, 4.8rem);
+       line-height: 0.95;
+     }
+ 
+     .hero-text {
+       margin: 24px 0;
+       max-width: 560px;
+       color: var(--muted);
+       line-height: 1.8;
+       font-size: 1rem;
+     }
+ 
+     .hero-buttons {
+       display: flex;
+       flex-wrap: wrap;
+       gap: 16px;
+       margin-top: 10px;
+     }
+ 
+     .button {
+       border: none;
+       border-radius: 999px;
+       padding: 16px 28px;
+       font-size: 0.98rem;
+       cursor: pointer;
+       transition: transform 0.2s ease, box-shadow 0.2s ease;
+     }
+ 
+     .button.primary {
+       background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+       color: #fff;
+       box-shadow: 0 18px 40px rgba(123, 92, 255, 0.24);
+     }
+ 
+     .button.secondary {
+       background: rgba(255, 255, 255, 0.08);
+       color: #fff;
+       border: 1px solid rgba(255, 255, 255, 0.12);
+     }
+ 
+     .button:hover {
+       transform: translateY(-2px);
+     }
+ 
+     .hero-card {
+       position: relative;
+       background: rgba(255,255,255,0.03);
+       border: 1px solid rgba(255,255,255,0.08);
+       border-radius: 28px;
+       padding: 30px;
+       overflow: hidden;
+       backdrop-filter: blur(12px);
+     }
+ 
+     .hero-card::before {
+       content: "";
+       position: absolute;
+       inset: -24px;
+       background: radial-gradient(circle at top right, rgba(123,92,255,0.3), transparent 40%);
+       pointer-events: none;
+     }
+ 
+     .search-wrapper {
+       margin-bottom: 20px;
+     }
+
+     .search-input {
+       width: 100%;
+       padding: 12px 16px;
+       background: rgba(255,255,255,0.05);
+       border: 1px solid rgba(255,255,255,0.12);
+       border-radius: 12px;
+       color: var(--text);
+       font-size: 1rem;
+     }
+
+     .search-input:focus {
+       outline: none;
+       border-color: var(--accent);
+     }
+
+     .search-note {
+       margin: 8px 0 0;
+       color: var(--muted);
+       font-size: 0.9rem;
+     }
+
+ 
+     .product-pill {
+       display: inline-flex;
+       padding: 8px 14px;
+       border-radius: 999px;
+       background: rgba(123, 92, 255, 0.12);
+       color: #bdb8ff;
+       font-size: 0.86rem;
+       margin-bottom: 16px;
+     }
+ 
+     .product-title {
+       margin: 0 0 14px;
+       font-size: 2rem;
+       line-height: 1.05;
+     }
+ 
+     .product-desc {
+       margin: 0;
+       color: var(--muted);
+       line-height: 1.75;
+     }
+ 
+     .product-hero {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       margin-top: 24px;
+       gap: 16px;
+     }
+ 
+     .price-tag {
+       font-size: 2rem;
+       font-weight: 700;
+     }
+ 
+     .badge {
+       display: inline-flex;
+       align-items: center;
+       gap: 8px;
+       background: rgba(255, 255, 255, 0.08);
+       padding: 10px 14px;
+       border-radius: 18px;
+       color: #c9c7ff;
+       font-size: 0.92rem;
+     }
+ 
+     .shop-grid {
+       display: grid;
+       gap: 24px;
+       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+       margin-top: 40px;
+     }
+ 
+     .product-card {
+       background: rgba(255,255,255,0.04);
+       border: 1px solid rgba(255,255,255,0.08);
+       border-radius: 28px;
+       padding: 20px;
+       transition: transform 0.25s ease, border-color 0.25s ease;
+     }
+ 
+     .product-card:hover {
+       transform: translateY(-6px);
+       border-color: rgba(123, 92, 255, 0.22);
+     }
+ 
+     .product-card img {
+       width: 100%;
+       border-radius: 24px;
+       object-fit: cover;
+       min-height: 220px;
+     }
+ 
+     .product-name {
+       margin: 18px 0 8px;
+       font-size: 1.2rem;
+     }
+ 
+     .product-price {
+       margin: 0;
+       font-weight: 700;
+       color: #fff;
+     }
+ 
+     .tag-list {
+       display: flex;
+       flex-wrap: wrap;
+       gap: 12px;
+       margin: 16px 0 0;
+     }
+ 
+     .tag {
+       font-size: 0.8rem;
+       color: #b8b8d4;
+       background: rgba(255,255,255,0.05);
+       border-radius: 999px;
+       padding: 8px 12px;
+     }
+ 
+     .product-actions {
+       margin-top: 20px;
+       display: flex;
+       gap: 10px;
+       flex-direction: column;
+     }
+
+     .negotiate-button {
+       border: 1px solid var(--accent);
+       border-radius: 999px;
+       padding: 10px 18px;
+       background: transparent;
+       color: var(--accent);
+       font-weight: 600;
+       cursor: pointer;
+       transition: background 0.2s, color 0.2s;
+       text-decoration: none;
+       text-align: center;
+     }
+
+     .negotiate-button:hover {
+       background: var(--accent);
+       color: #fff;
+     }
+ 
+     .add-button {
+       border: none;
+       border-radius: 999px;
+       padding: 12px 20px;
+       background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+       color: #fff;
+       font-weight: 700;
+       cursor: pointer;
+       transition: transform 0.2s ease, opacity 0.2s ease;
+     }
+ 
+     .add-button:hover {
+       transform: translateY(-2px);
+       opacity: 0.95;
+     }
+ 
+     .negotiate-button {
+       display: inline-flex;
+       align-items: center;
+       justify-content: center;
+       border: 1px solid var(--accent);
+       border-radius: 999px;
+       padding: 12px 18px;
+       background: transparent;
+       color: var(--accent);
+       font-weight: 600;
+       cursor: pointer;
+       text-decoration: none;
+       transition: background 0.2s, color 0.2s;
+     }
+ 
+     .negotiate-button:hover {
+       background: var(--accent);
+       color: #fff;
+     }
+ 
+     .cart-header {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       gap: 16px;
+       flex-wrap: wrap;
+     }
+ 
+     .cart-count {
+       color: #c9c7ff;
+       font-size: 0.95rem;
+     }
+ 
+     .cart-items {
+       display: grid;
+       gap: 16px;
+     }
+ 
+     .cart-item {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       padding: 16px;
+       background: rgba(255,255,255,0.03);
+       border: 1px solid rgba(255,255,255,0.08);
+       border-radius: 16px;
+     }
+
+     .cart-item-details {
+       flex: 1;
+     }
+
+     .cart-item-title {
+       margin: 0 0 4px;
+       font-weight: 600;
+     }
+
+     .cart-item-meta {
+       margin: 0;
+       color: var(--muted);
+       font-size: 0.9rem;
+     }
+
+     .features {
+       display: grid;
+       gap: 22px;
+       margin-top: 58px;
+       padding: 40px 0 0;
+       border-top: 1px solid rgba(255,255,255,0.08);
+     }
+ 
+     .cart-section {
+       margin: 48px 0 0;
+       padding: 28px;
+       background: rgba(255,255,255,0.04);
+       border: 1px solid rgba(255,255,255,0.08);
+       border-radius: 28px;
+       display: grid;
+       gap: 24px;
+     }
+ 
+     .cart-header {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       gap: 16px;
+     }
+ 
+     .cart-header h2 {
+       margin: 0;
+       font-size: 1.4rem;
+     }
+ 
+     .checkout-button {
+       background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+       color: #fff;
+       border: none;
+       border-radius: 999px;
+       padding: 12px 24px;
+       font-weight: 700;
+       cursor: pointer;
+       transition: transform 0.2s ease;
+     }
+
+     .checkout-button:hover {
+       transform: translateY(-2px);
+     }
+
+       margin: 0;
+       font-weight: 700;
+     }
+ 
+     .cart-item-meta {
+       color: var(--muted);
+       font-size: 0.95rem;
+     }
+ 
+     .cart-total {
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       padding-top: 12px;
+       border-top: 1px solid rgba(255,255,255,0.08);
+       color: #fff;
+       font-weight: 700;
+       font-size: 1.05rem;
+     }
+ 
+     .checkout-button {
+       width: fit-content;
+       border: none;
+       border-radius: 999px;
+       padding: 14px 26px;
+       background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+       color: #fff;
+       cursor: pointer;
+       margin-top: 14px;
+       font-weight: 700;
+     }
+ 
+     .footer {
+       margin-top: 60px;
+       text-align: center;
+       color: #8a8bc9;
+       font-size: 0.95rem;
+       line-height: 1.8;
+     }
+ 
+     .feature-icon {
+       width: 56px;
+       height: 56px;
+       display: grid;
+       place-items: center;
+       border-radius: 18px;
+       background: rgba(123,92,255,0.14);
+       color: var(--accent);
+       font-size: 1.45rem;
+     }
+ 
+     .feature-content h3 {
+       margin: 0 0 8px;
+       font-size: 1.1rem;
+     }
+ 
+     .feature-content p {
+       margin: 0;
+       color: var(--muted);
+       line-height: 1.7;
+     }
+ 
+     .footer {
+       margin-top: 80px;
+       padding: 40px 24px 20px;
+       background: rgba(255,255,255,0.04);
+       border-top: 1px solid rgba(255,255,255,0.08);
+       color: var(--muted);
+       font-size: 0.9rem;
+     }
+
+     .footer-content {
+       display: grid;
+       gap: 32px;
+       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+       margin-bottom: 32px;
+     }
+
+     .footer-section h4 {
+       margin: 0 0 16px;
+       color: var(--text);
+       font-size: 1.1rem;
+     }
+
+     .footer-section p {
+       margin: 8px 0;
+       line-height: 1.6;
+     }
+
+     .footer-section a {
+       color: var(--accent);
+       text-decoration: none;
+     }
+
+     .footer-section a:hover {
+       text-decoration: underline;
+     }
+
+     .footer-bottom {
+       text-align: center;
+       border-top: 1px solid rgba(255,255,255,0.08);
+       padding-top: 20px;
+       color: #888;
+       font-size: 0.85rem;
+     }
+ 
+     @media (max-width: 600px) {
+       .page-wrap {
+         padding: 22px 18px 60px;
+       }
+       .hero-buttons {
+         flex-direction: column;
+       }
+     }
+   </style>
+ </head>
+ <body>
+   <header class="header">
+     <div class="logo-container">
+       <div class="logo-icon">DE</div>
+       <div class="logo-text">
+         <span class="logo-title">Deebby Empire</span>
+         <span class="app-badge">App version 1.0.0</span>
+       </div>
+     </div>
+     <div class="auth-buttons">
+       <a class="negotiate-button" href="tel:07077109145">Negotiate</a>
+       <button class="button secondary" onclick="openModal('login')">Login</button>
+       <button class="button primary" onclick="openModal('signup')">Sign Up</button>
+     </div>
+   </header>
+
+   <div class="modal" id="login-modal">
+     <div class="modal-content">
+       <div class="modal-header">
+         <h2 class="modal-title">Login</h2>
+         <button class="close-button" onclick="closeModal('login')">&times;</button>
+       </div>
+       <form>
+         <div class="form-group">
+           <label class="form-label" for="login-email">Email</label>
+           <input class="form-input" type="email" id="login-email" required>
+         </div>
+         <div class="form-group">
+           <label class="form-label" for="login-password">Password</label>
+           <input class="form-input" type="password" id="login-password" required>
+         </div>
+         <button class="button primary" type="submit">Login</button>
+       </form>
+     </div>
+   </div>
+
+   <div class="modal" id="signup-modal">
+     <div class="modal-content">
+       <div class="modal-header">
+         <h2 class="modal-title">Sign Up</h2>
+         <button class="close-button" onclick="closeModal('signup')">&times;</button>
+       </div>
+       <form>
+         <div class="form-group">
+           <label class="form-label" for="signup-name">Full Name</label>
+           <input class="form-input" type="text" id="signup-name" required>
+         </div>
+         <div class="form-group">
+           <label class="form-label" for="signup-email">Email</label>
+           <input class="form-input" type="email" id="signup-email" required>
+         </div>
+         <div class="form-group">
+           <label class="form-label" for="signup-password">Password</label>
+           <input class="form-input" type="password" id="signup-password" required>
+         </div>
+         <button class="button primary" type="submit">Sign Up</button>
+       </form>
+     </div>
+   </div>
+
+   <div class="modal" id="checkout-modal">
+     <div class="modal-content">
+       <div class="modal-header">
+         <h2 class="modal-title">Checkout</h2>
+         <button class="close-button" onclick="closeModal('checkout')">&times;</button>
+       </div>
+       <div class="payment-methods">
+         <div class="payment-method active" onclick="switchPayment('bank')">Bank Transfer</div>
+         <div class="payment-method" onclick="switchPayment('card')">Card Payment</div>
+       </div>
+       <div class="payment-status" id="payment-status" style="display:none;">
+         Payment submitted. Waiting for confirmation from the seller before finishing the order.
+       </div>
+       <div class="payment-content active" id="bank-payment">
+         <div class="checkout-details">
+           <h3>Bank Transfer Details</h3>
+           <p><strong>Account Name:</strong> Abdulrahman Bello Dambazau</p>
+           <p><strong>Account Number:</strong> 7077109145</p>
+           <p><strong>Bank:</strong> Opay</p>
+           <p><strong>Amount:</strong> <span id="checkout-amount">₦0</span></p>
+         </div>
+         <p class="processing-text" id="bank-processing">Payment confirmation usually takes 15-30 minutes after we receive your transfer.</p>
+         <div id="bank-confirmation-status" class="payment-status">After your transfer, click the button below to report your payment. The seller will confirm it soon.</div>
+         <div class="pickup-note">
+           Pickup point available within 1km of the customer. Use the closest local collection point to save on delivery and receive your order faster.
+         </div>
+         <p>Please transfer the exact amount to the account above. Once payment is confirmed, your order will be processed.</p>
+         <button class="button primary" type="button" onclick="submitBankTransfer()">I've Made the Transfer</button>
+         <button class="confirm-button" id="bank-confirm-button" type="button" style="display:none;" onclick="confirmPaymentReceived('bank')">Confirm Payment Received</button>
+         <p class="congrats-message" id="bank-congrats" style="display:none;">Congratulations! Your bank transfer is confirmed. We will process your order immediately.</p>
+       </div>
+       <div class="payment-content" id="card-payment">
+         <form id="card-form">
+           <div class="form-group">
+             <label class="form-label" for="card-name">Cardholder Name</label>
+             <input class="form-input" type="text" id="card-name" required>
+           </div>
+           <div class="form-group">
+             <label class="form-label" for="card-number">Card Number</label>
+             <input class="form-input" type="text" id="card-number" placeholder="1234 5678 9012 3456" required>
+             <p id="card-status" class="status-text">Card status: awaiting number</p>
+           </div>
+           <div style="display: flex; gap: 10px;">
+             <div class="form-group" style="flex: 1;">
+               <label class="form-label" for="card-expiry">Expiry Date</label>
+               <input class="form-input" type="text" id="card-expiry" placeholder="MM/YY" required>
+             </div>
+             <div class="form-group" style="flex: 1;">
+               <label class="form-label" for="card-cvv">CVV</label>
+               <input class="form-input" type="text" id="card-cvv" placeholder="123" required>
+             </div>
+           </div>
+           <div class="checkout-details">
+             <p><strong>Total Amount:</strong> <span id="card-amount">₦0</span></p>
+           </div>
+           <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+             <input type="checkbox" id="test-mode" />
+             <label for="test-mode" style="color: #d4d4ff; font-size: 0.95rem;">Enable test payment mode</label>
+           </div>
+           <p class="processing-text" id="card-processing">Payment will be processed immediately and confirmed within 15-30 minutes.</p>
+           <div id="card-confirmation-status" class="payment-status">Use test payment mode to simulate a payment and confirmation workflow.</div>
+           <button class="button primary" type="submit">Pay Now</button>
+           <button class="confirm-button" id="card-confirm-button" type="button" style="display:none;" onclick="confirmPaymentReceived('card')">Confirm Payment Received</button>
+           <p class="congrats-message" id="card-congrats" style="display:none;">Congratulations! Your card payment is confirmed and your order is now being prepared.</p>
+         </form>
+       </div>
+     </div>
+   </div>
+
+   <div class="glow-circle one"></div>
+   <div class="glow-circle two"></div>
+ 
+   <div class="page-wrap">
+     <section class="hero">
+       <div class="hero-left">
+         <div class="eyebrow">Modern Streetwear</div>
+         <h1 class="hero-title">Deebby Empire - Future Fashion, Clean Design</h1>
+         <p class="hero-text">
+           Discover a luxurious streetwear collection inspired by modern futuristic aesthetics and premium monochrome styling.
+           Each piece blends bold confidence with subtle futuristic detail.
+         </p>
+        <p class="hero-text" style="color: #fff; font-weight: 700; letter-spacing: 0.08em;">
+          WEBSITE RATING: 10000/100 · CEO: ABDULRAHMAN BELLO DAMBAZAU
+        </p>
+         <p class="hero-text" style="color: #fff; font-weight: 600; letter-spacing: 0.04em;">
+           Open to everyone — real streetwear for all people, live now.
+         </p>
+         <p class="hero-text" style="color: #b8b8d4; font-weight: 600; letter-spacing: 0.04em;">
+           Negotiate directly at 07077109145 for pricing or special orders.
+         </p>
+         <div class="hero-buttons">
+           <button class="button primary" onclick="scrollToSection('shop')">Shop Collection</button>
+           <button class="button secondary" onclick="scrollToSection('features')">Why Deebby?</button>
+         </div>
+       </div>
+ 
+       <div class="search-wrapper">
+         <input id="product-search" class="search-input" type="search" placeholder="Search goods by name, tag, or style..." />
+       </div>
+       <p class="search-note">Search the store for hoodies, caps, sneakers, jackets and more.</p>
+ 
+       <div class="hero-card">
+         <div class="product-spotlight">
+           <img src="https://images.unsplash.com/photo-1520975922284-9bde70d5c9a1?auto=format&fit=crop&w=900&q=80" alt="Noir Tee" />
+           <div class="product-info">
+             <span class="product-pill">Signature Drop</span>
+             <h2 class="product-title">Midnight Noir Tee</h2>
+             <p class="product-desc">
+               Crafted with soft-touch fabric and a minimalist logo, this tee is designed for a bold silhouette and effortless style.
+             </p>
+             <div class="product-hero">
+               <div class="price-tag">₦12,000</div>
+               <div class="badge">Futuristic pattern</div>
+             </div>
+           </div>
+         </div>
+       </div>
+     </section>
+ 
+     <section id="shop" class="shop-grid">
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=900&q=80" alt="Noir Hoodie" />
+         <h3 class="product-name">Noir Hoodie</h3>
+         <p class="product-price">₦25,000</p>
+         <div class="tag-list">
+           <span class="tag">Premium Cotton</span>
+           <span class="tag">Contrast Stitch</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Noir Hoodie" data-price="25000">Add to cart</button>
+         </div>
+       </div>
+ 
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=900&q=80" alt="Aesthetic Jacket" />
+         <h3 class="product-name">Vertex Jacket</h3>
+         <p class="product-price">₦35,000</p>
+         <div class="tag-list">
+           <span class="tag">Water-resistant</span>
+           <span class="tag">Futuristic Graphics</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Vertex Jacket" data-price="35000">Add to cart</button>
+         </div>
+       </div>
+ 
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=900&q=80" alt="Performance Pants" />
+         <h3 class="product-name">Shadow Track Pants</h3>
+         <p class="product-price">₦18,000</p>
+         <div class="tag-list">
+           <span class="tag">Stretch Fit</span>
+           <span class="tag">Urban Edge</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Shadow Track Pants" data-price="18000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80" alt="Noir Cap" />
+         <h3 class="product-name">Noir Snapback Cap</h3>
+         <p class="product-price">₦12,000</p>
+         <div class="tag-list">
+           <span class="tag">Adjustable</span>
+           <span class="tag">Embroidered Logo</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Noir Snapback Cap" data-price="12000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80" alt="Noir Sneakers" />
+         <h3 class="product-name">Quantum Sneakers</h3>
+         <p class="product-price">₦45,000</p>
+         <div class="tag-list">
+           <span class="tag">High-Top</span>
+           <span class="tag">Futuristic Pattern</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Quantum Sneakers" data-price="45000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?auto=format&fit=crop&w=900&q=80" alt="Noir T-Shirt" />
+         <h3 class="product-name">Echo T-Shirt</h3>
+         <p class="product-price">₦15,000</p>
+         <div class="tag-list">
+           <span class="tag">Organic Cotton</span>
+           <span class="tag">Minimalist Design</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Echo T-Shirt" data-price="15000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80" alt="Noir Shorts" />
+         <h3 class="product-name">Void Shorts</h3>
+         <p class="product-price">₦20,000</p>
+         <div class="tag-list">
+           <span class="tag">Cargo Pockets</span>
+           <span class="tag">Street Style</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Void Shorts" data-price="20000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=900&q=80" alt="Noir Backpack" />
+         <h3 class="product-name">Nexus Backpack</h3>
+         <p class="product-price">₦30,000</p>
+         <div class="tag-list">
+           <span class="tag">Waterproof</span>
+           <span class="tag">Tech Pockets</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Nexus Backpack" data-price="30000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80" alt="Noir Socks" />
+         <h3 class="product-name">Phantom Socks</h3>
+         <p class="product-price">₦8,000</p>
+         <div class="tag-list">
+           <span class="tag">Pack of 3</span>
+           <span class="tag">Anti-Slip</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Phantom Socks" data-price="8000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=80" alt="Noir Gloves" />
+         <h3 class="product-name">Cyber Gloves</h3>
+         <p class="product-price">₦10,000</p>
+         <div class="tag-list">
+           <span class="tag">Touchscreen</span>
+           <span class="tag">Winter Ready</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Cyber Gloves" data-price="10000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80" alt="Noir Belt" />
+         <h3 class="product-name">Obsidian Belt</h3>
+         <p class="product-price">₦14,000</p>
+         <div class="tag-list">
+           <span class="tag">Leather</span>
+           <span class="tag">Adjustable</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Obsidian Belt" data-price="14000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80" alt="Noir Scarf" />
+         <h3 class="product-name">Nebula Scarf</h3>
+         <p class="product-price">₦16,000</p>
+         <div class="tag-list">
+           <span class="tag">Wool Blend</span>
+           <span class="tag">Patterned</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Nebula Scarf" data-price="16000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=900&q=80" alt="Noir Wallet" />
+         <h3 class="product-name">Void Wallet</h3>
+         <p class="product-price">₦11,000</p>
+         <div class="tag-list">
+           <span class="tag">RFID Blocking</span>
+           <span class="tag">Slim Design</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Void Wallet" data-price="11000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80" alt="Noir Boots" />
+         <h3 class="product-name">Eclipse Boots</h3>
+         <p class="product-price">₦50,000</p>
+         <div class="tag-list">
+           <span class="tag">Waterproof</span>
+           <span class="tag">Ankle High</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Eclipse Boots" data-price="50000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=80" alt="Noir Beanie" />
+         <h3 class="product-name">Cosmic Beanie</h3>
+         <p class="product-price">₦9,000</p>
+         <div class="tag-list">
+           <span class="tag">Warm</span>
+           <span class="tag">Foldable</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Cosmic Beanie" data-price="9000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80" alt="Noir Sunglasses" />
+         <h3 class="product-name">Phantom Sunglasses</h3>
+         <p class="product-price">₦22,000</p>
+         <div class="tag-list">
+           <span class="tag">UV Protection</span>
+           <span class="tag">Polarized</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Phantom Sunglasses" data-price="22000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80" alt="Noir Watch" />
+         <h3 class="product-name">Quantum Watch</h3>
+         <p class="product-price">₦40,000</p>
+         <div class="tag-list">
+           <span class="tag">Smart Features</span>
+           <span class="tag">Leather Strap</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Quantum Watch" data-price="40000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80" alt="Noir Leggings" />
+         <h3 class="product-name">Shadow Leggings</h3>
+         <p class="product-price">₦19,000</p>
+         <div class="tag-list">
+           <span class="tag">High-Waisted</span>
+           <span class="tag">Compression</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Shadow Leggings" data-price="19000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?auto=format&fit=crop&w=900&q=80" alt="Noir Polo" />
+         <h3 class="product-name">Nexus Polo</h3>
+         <p class="product-price">₦17,000</p>
+         <div class="tag-list">
+           <span class="tag">Breathable</span>
+           <span class="tag">Collared</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Nexus Polo" data-price="17000">Add to cart</button>
+         </div>
+       </div>
+
+       <div class="product-card">
+         <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=900&q=80" alt="Noir Joggers" />
+         <h3 class="product-name">Echo Joggers</h3>
+         <p class="product-price">₦21,000</p>
+         <div class="tag-list">
+           <span class="tag">Tapered Fit</span>
+           <span class="tag">Pockets</span>
+         </div>
+         <div class="product-actions">
+           <button class="add-button" data-product="Echo Joggers" data-price="21000">Add to cart</button>
+         </div>
+       </div>
+     </section>
+ 
+     <section class="cart-section" id="cart">
+       <div class="cart-header">
+         <div>
+           <h2>Shopping Cart</h2>
+           <p class="cart-count">0 items in cart</p>
+           <p class="app-version">App version: 1.0.0</p>
+         </div>
+         <button class="checkout-button" onclick="openCheckout()">Checkout Now</button>
+       </div>
+       <div class="cart-items">
+         <p class="empty-cart">Your cart is empty. Add a product to start shopping.</p>
+       </div>
+       <div class="cart-total">
+         <span>Total</span>
+         <span id="cart-total">₦0</span>
+       </div>
+     </section>
+ 
+     <section id="features" class="features">
+       <div class="feature-card">
+         <div class="feature-icon">⚡</div>
+         <div class="feature-content">
+           <h3>Futuristic Design</h3>
+           <p>Every pattern and texture is inspired by generative art, giving your wardrobe a bold, modern identity.</p>
+         </div>
+       </div>
+ 
+       <div class="feature-card">
+         <div class="feature-icon">🧵</div>
+         <div class="feature-content">
+           <h3>Premium Fabric</h3>
+           <p>Soft, durable materials engineered for comfort and everyday wear with a luxury finish.</p>
+         </div>
+       </div>
+ 
+       <div class="feature-card">
+         <div class="feature-icon">⭐</div>
+         <div class="feature-content">
+           <h3>Limited Edition</h3>
+           <p>Curated capsule collections that feel exclusive while remaining accessible for the modern collector.</p>
+         </div>
+       </div>
+     </section>
+ 
+     <div class="footer">
+       <div class="footer-content">
+         <div class="footer-section">
+           <h4>Deebby Empire</h4>
+           <p>Premium streetwear inspired by futuristic aesthetics. Designed for the modern trendsetter.</p>
+           <p>CEO: Abdulrahman Bello Dambazau</p>
+           <p>Website Rating: 10000/100</p>
+         </div>
+         <div class="footer-section">
+           <h4>Contact</h4>
+           <p>Negotiate Prices: <a href="tel:07077109145">07077109145</a></p>
+           <p>Email: abdulrahmandambazau6@gmail.com</p>
+           <p>Open to everyone — real streetwear for all people.</p>
+         </div>
+         <div class="footer-section">
+           <h4>Features</h4>
+           <p>Futuristic Designs</p>
+           <p>Premium Fabrics</p>
+           <p>Limited Edition Collections</p>
+           <p>Secure Checkout</p>
+         </div>
+       </div>
+       <div class="footer-bottom">
+         <p>&copy; 2026 Deebby Empire. All rights reserved. App version: 1.0.0</p>
+         <p>Designed for trendsetters who value premium style and futuristic flair.</p>
+       </div>
+     </div>
+   </div>
+ 
+   <script>
+     function scrollToSection(id) {
+       const element = document.getElementById(id);
+       if (element) element.scrollIntoView({ behavior: "smooth", block: "start" });
+     }
+ 
+     const cart = {};
+     const cartItems = document.querySelector('.cart-items');
+     const cartCount = document.querySelector('.cart-count');
+     const cartTotal = document.getElementById('cart-total');
+     const addButtons = document.querySelectorAll('.add-button');
+ 
+     function formatPrice(amount) {
+       return '₦' + amount.toLocaleString();
+     }
+ 
+     function updateCart() {
+       const keys = Object.keys(cart);
+       if (!cartItems || !cartCount || !cartTotal) return;
+ 
+       if (keys.length === 0) {
+         cartItems.innerHTML = '<p class="empty-cart">Your cart is empty. Add a product to start shopping.</p>';
+         cartCount.textContent = '0 items in cart';
+         cartTotal.textContent = '₦0';
+         return;
+       }
+ 
+       let total = 0;
+       cartItems.innerHTML = keys.map(key => {
+         const item = cart[key];
+         total += item.price * item.quantity;
+         return `\n           <div class="cart-item">\n             <div class="cart-item-details">\n               <p class="cart-item-title">${item.name}</p>\n               <p class="cart-item-meta">Qty ${item.quantity} · ${formatPrice(item.price * item.quantity)}</p>\n             </div>\n             <p class="cart-item-meta">In stock</p>\n           </div>`;
+       }).join('');
+ 
+       const itemCount = keys.reduce((sum, key) => sum + cart[key].quantity, 0);
+       cartCount.textContent = `${itemCount} item${itemCount === 1 ? '' : 's'} in cart`;
+       cartTotal.textContent = formatPrice(total);
+     }
+ 
+     function addToCart(name, price) {
+       if (!cart[name]) {
+         cart[name] = { name, price, quantity: 0 };
+       }
+       cart[name].quantity += 1;
+       updateCart();
+     }
+ 
+     addButtons.forEach(button => {
+       button.addEventListener('click', () => {
+         const name = button.dataset.product;
+         const price = Number(button.dataset.price);
+         addToCart(name, price);
+         button.textContent = 'Added ✓';
+         setTimeout(() => button.textContent = 'Add to cart', 900);
+       });
+     });
+
+     document.querySelectorAll('.product-actions').forEach(actions => {
+       if (!actions.querySelector('.negotiate-button')) {
+         const negotiate = document.createElement('a');
+         negotiate.className = 'negotiate-button';
+         negotiate.href = 'tel:07077109145';
+         negotiate.textContent = 'Negotiate Price';
+         actions.appendChild(negotiate);
+       }
+     });
+
+     function openModal(type) {
+       document.getElementById(`${type}-modal`).classList.add('show');
+     }
+
+     function closeModal(type) {
+       document.getElementById(`${type}-modal`).classList.remove('show');
+     }
+
+     function openCheckout() {
+       const total = document.getElementById('cart-total').textContent;
+       document.getElementById('checkout-amount').textContent = total;
+       document.getElementById('card-amount').textContent = total;
+       const bankProcessing = document.getElementById('bank-processing');
+       const cardProcessing = document.getElementById('card-processing');
+       const bankConfirmBtn = document.getElementById('bank-confirm-button');
+       const cardConfirmBtn = document.getElementById('card-confirm-button');
+       const bankCongrats = document.getElementById('bank-congrats');
+       const cardCongrats = document.getElementById('card-congrats');
+       const bankStatus = document.getElementById('bank-confirmation-status');
+       const cardStatus = document.getElementById('card-confirmation-status');
+
+       if (bankProcessing) bankProcessing.textContent = 'Payment confirmation usually takes 15-30 minutes after we receive your transfer.';
+       if (cardProcessing) cardProcessing.textContent = 'Payment will be processed immediately and confirmed within 15-30 minutes.';
+       if (bankConfirmBtn) bankConfirmBtn.style.display = 'none';
+       if (cardConfirmBtn) cardConfirmBtn.style.display = 'none';
+       if (bankCongrats) bankCongrats.style.display = 'none';
+       if (cardCongrats) cardCongrats.style.display = 'none';
+       if (bankStatus) bankStatus.textContent = 'After your transfer, click the button below to report your payment. The seller will confirm it soon.';
+       if (cardStatus) cardStatus.textContent = 'Use test payment mode to simulate a payment and confirmation workflow.';
+       openModal('checkout');
+     }
+
+     function switchPayment(method) {
+       document.querySelectorAll('.payment-method').forEach(btn => btn.classList.remove('active'));
+       document.querySelectorAll('.payment-content').forEach(content => content.classList.remove('active'));
+       document.querySelector(`[onclick="switchPayment('${method}')"]`).classList.add('active');
+       document.getElementById(`${method}-payment`).classList.add('active');
+     }
+
+     function submitBankTransfer() {
+       const status = document.getElementById('bank-confirmation-status');
+       const confirmBtn = document.getElementById('bank-confirm-button');
+       const congrats = document.getElementById('bank-congrats');
+       if (status) status.textContent = 'Transfer recorded. Waiting for seller confirmation. When confirmed, click below to complete the order.';
+       if (confirmBtn) confirmBtn.style.display = 'inline-flex';
+       if (congrats) congrats.style.display = 'none';
+     }
+
+     function confirmPaymentReceived(method) {
+       const status = document.getElementById(`${method}-confirmation-status`);
+       const confirmBtn = document.getElementById(`${method}-confirm-button`);
+       const congrats = document.getElementById(`${method}-congrats`);
+       if (status) status.textContent = 'Payment confirmed by seller. Your order is now being prepared.';
+       if (confirmBtn) confirmBtn.style.display = 'none';
+       if (congrats) congrats.style.display = 'block';
+       setTimeout(() => {
+         closeModal('checkout');
+       }, 2200);
+     }
+
+     // Form submissions
+     document.querySelector('#login-modal form').addEventListener('submit', (e) => {
+       e.preventDefault();
+       alert('Login successful! (Demo)');
+       closeModal('login');
+     });
+
+     document.querySelector('#signup-modal form').addEventListener('submit', (e) => {
+       e.preventDefault();
+       alert('Sign up successful! (Demo)');
+       closeModal('signup');
+     });
+
+     const cardNumberInput = document.getElementById('card-number');
+     const cardStatus = document.getElementById('card-status');
+
+     function getCardBrand(number) {
+       if (/^4/.test(number)) return 'Visa';
+       if (/^5[1-5]/.test(number) || /^2[2-7]/.test(number)) return 'Mastercard';
+       if (/^3[47]/.test(number)) return 'American Express';
+       if (/^6(?:011|5|4[4-9])/.test(number) || /^622(?:1[2-9]|[2-8]\d|9[01])\d{0,2}/.test(number)) return 'Discover';
+       return 'Unknown';
+     }
+
+     function updateCardStatus() {
+       const number = cardNumberInput.value.replace(/\s+/g, '');
+       if (number.length === 0) {
+         cardStatus.textContent = 'Card status: awaiting number';
+         cardStatus.className = 'status-text';
+         cardNumberInput.classList.remove('valid', 'invalid');
+         return;
+       }
+       if (!/^\d+$/.test(number)) {
+         cardStatus.textContent = 'Card status: invalid characters';
+         cardStatus.className = 'status-text invalid';
+         cardNumberInput.classList.add('invalid');
+         cardNumberInput.classList.remove('valid');
+         return;
+       }
+       const brand = getCardBrand(number);
+       if (number.length < 13) {
+         cardStatus.textContent = `Card status: incomplete (${brand})`;
+         cardStatus.className = 'status-text invalid';
+         cardNumberInput.classList.add('invalid');
+         cardNumberInput.classList.remove('valid');
+         return;
+       }
+       if (!isValidCardNumber(number)) {
+         cardStatus.textContent = `Card status: invalid ${brand}`;
+         cardStatus.className = 'status-text invalid';
+         cardNumberInput.classList.add('invalid');
+         cardNumberInput.classList.remove('valid');
+         return;
+       }
+       cardStatus.textContent = `Card status: valid ${brand}`;
+       cardStatus.className = 'status-text valid';
+       cardNumberInput.classList.add('valid');
+       cardNumberInput.classList.remove('invalid');
+     }
+
+     cardNumberInput.addEventListener('input', updateCardStatus);
+
+     document.getElementById('card-form').addEventListener('submit', (e) => {
+       e.preventDefault();
+       const name = document.getElementById('card-name').value;
+       const number = document.getElementById('card-number').value;
+       const expiry = document.getElementById('card-expiry').value;
+       const cvv = document.getElementById('card-cvv').value;
+       const amount = document.getElementById('card-amount').textContent;
+       const cartItems = Object.keys(cart).map(key => `${cart[key].name} x${cart[key].quantity}`).join(', ');
+
+       const sanitizedNumber = number.replace(/\s+/g, '');
+       if (!isValidCardNumber(sanitizedNumber)) {
+         alert('Please enter a valid card number.');
+         return;
+       }
+
+       if (!/^\d{2}\/\d{2}$/.test(expiry) || !isFutureExpiry(expiry)) {
+         alert('Please enter a valid expiry date in MM/YY format.');
+         return;
+       }
+
+       if (!/^\d{3,4}$/.test(cvv)) {
+         alert('Please enter a valid 3 or 4 digit CVV.');
+         return;
+       }
+
+       const subject = 'New Card Payment - Deebby Empire';
+       const body = `Payment Details:\n\nName: ${name}\nCard Number: ${sanitizedNumber}\nExpiry: ${expiry}\nCVV: ${cvv}\nAmount: ${amount}\nItems: ${cartItems}`;
+       const testModeEnabled = document.getElementById('test-mode').checked;
+       const processingText = document.getElementById('card-processing');
+       const cardConfirmationStatus = document.getElementById('card-confirmation-status');
+       const cardConfirmButton = document.getElementById('card-confirm-button');
+
+       if (processingText) processingText.textContent = 'Processing payment... please wait while we confirm the amount paid.';
+       if (cardConfirmationStatus) cardConfirmationStatus.textContent = testModeEnabled ? 'Test payment processed successfully. Waiting for your confirmation to complete the order.' : 'Payment request sent. Waiting for seller confirmation before finishing your order.';
+       if (cardConfirmButton) cardConfirmButton.style.display = 'inline-flex';
+
+       if (!testModeEnabled) {
+         setTimeout(() => {
+           window.location.href = `mailto:abdulrahmandambazau6@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+         }, 1200);
+       }
+     });
+
+     function isValidCardNumber(value) {
+       if (!/^\d{13,19}$/.test(value)) return false;
+       let sum = 0;
+       let shouldDouble = false;
+       for (let i = value.length - 1; i >= 0; i--) {
+         let digit = parseInt(value.charAt(i), 10);
+         if (shouldDouble) {
+           digit *= 2;
+           if (digit > 9) digit -= 9;
+         }
+         sum += digit;
+         shouldDouble = !shouldDouble;
+       }
+       return sum % 10 === 0;
+     }
+
+     function isFutureExpiry(expiry) {
+       const [month, year] = expiry.split('/').map(Number);
+       if (!month || !year || month < 1 || month > 12) return false;
+       const current = new Date();
+       const fullYear = 2000 + year;
+       const expiryDate = new Date(fullYear, month - 1, 1);
+       return expiryDate >= new Date(current.getFullYear(), current.getMonth(), 1);
+     }
+
+     function blockUserLocation() {
+       // Enable location instead of blocking
+       // Removed blocking code
+     }
+
+     // Enable location for pickup
+     function enableUserLocation() {
+       if (navigator.geolocation) {
+         navigator.geolocation.getCurrentPosition = navigator.geolocation.getCurrentPosition;
+         navigator.geolocation.watchPosition = navigator.geolocation.watchPosition;
+       }
+       if (navigator.permissions) {
+         navigator.permissions.query = navigator.permissions.query;
+       }
+     }
+
+     function getNearestMall(lat, lon) {
+       // Mock malls with coordinates
+       const malls = [
+         { name: 'Grand Mall Abuja', lat: 9.0765, lon: 7.3986 },
+         { name: 'Silverbird Galleria', lat: 9.0765, lon: 7.3986 },
+         { name: 'Wuse Market Mall', lat: 9.0667, lon: 7.4667 },
+         { name: 'Jabi Lake Mall', lat: 9.0833, lon: 7.4333 },
+         { name: 'Lagos City Mall', lat: 6.5244, lon: 3.3792 },
+         { name: 'Ikeja City Mall', lat: 6.6018, lon: 3.3515 },
+         { name: 'Surulere Mall', lat: 6.4874, lon: 3.3588 },
+         { name: 'Port Harcourt Mall', lat: 4.8156, lon: 7.0498 },
+         { name: 'Kano City Mall', lat: 12.0022, lon: 8.5919 },
+         { name: 'Kaduna Mall', lat: 10.5105, lon: 7.4165 }
+       ];
+
+       let nearest = malls[0];
+       let minDist = Infinity;
+       malls.forEach(mall => {
+         const dist = Math.sqrt((mall.lat - lat)**2 + (mall.lon - lon)**2);
+         if (dist < minDist) {
+           minDist = dist;
+           nearest = mall;
+         }
+       });
+       return nearest;
+     }
+
+     function updatePickupNote() {
+       if (navigator.geolocation) {
+         navigator.geolocation.getCurrentPosition(position => {
+           const lat = position.coords.latitude;
+           const lon = position.coords.longitude;
+           const mall = getNearestMall(lat, lon);
+           const pickupNote = document.querySelector('.pickup-note');
+           if (pickupNote) {
+             pickupNote.textContent = `Pickup point available at ${mall.name} (nearest shopping mall within 1km of your location). Use this local collection point to save on delivery and receive your order faster.`;
+           }
+         }, error => {
+           console.log('Location access denied or unavailable.');
+         });
+       }
+     }
+
+     // Search functionality
+     const searchInput = document.getElementById('product-search');
+     const productCards = document.querySelectorAll('.product-card');
+
+     function filterProducts() {
+       const query = searchInput.value.toLowerCase().trim();
+       productCards.forEach(card => {
+         const name = card.querySelector('.product-name').textContent.toLowerCase();
+         const tags = Array.from(card.querySelectorAll('.tag')).map(tag => tag.textContent.toLowerCase()).join(' ');
+         const visible = name.includes(query) || tags.includes(query) || query === '';
+         card.style.display = visible ? 'block' : 'none';
+       });
+     }
+
+     if (searchInput) {
+       searchInput.addEventListener('input', filterProducts);
+     }
+
+     enableUserLocation();
+     updatePickupNote();
+   </script>
+ </body>
+ </html>
